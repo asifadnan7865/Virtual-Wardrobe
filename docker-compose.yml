@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    container_name: virtual_wardrobe_app
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/wardrobe
+    depends_on:
+      - mongo
+    volumes:
+      - ./:/app
+      - uploads_data:/app/static/uploads  # persist uploaded images
+
+  mongo:
+    image: mongo:6
+    container_name: virtual_wardrobe_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
+  uploads_data:

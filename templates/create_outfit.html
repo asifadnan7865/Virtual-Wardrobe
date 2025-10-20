@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Create Outfit • Virtual Wardrobe{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top:0">Create Outfit</h2>
+    <form method="post" class="form">
+      <label>Outfit Name</label>
+      <input name="name" required>
+      <label>Select items</label>
+      <div style="max-height:320px; overflow:auto; border:1px solid var(--border); border-radius:12px; padding:10px; background:rgba(255,255,255,.04)">
+        {% for it in items %}
+          <div style="display:flex; gap:10px; align-items:center; padding:6px 4px; border-bottom:1px dashed var(--border)">
+            <input type="checkbox" name="item_ids" value="{{ it._id }}">
+            <div>{{ it.name }} <small style="color:#94a3b8">({{ it.category }})</small></div>
+          </div>
+        {% endfor %}
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" type="submit">Create Outfit</button>
+        <a class="btn btn-ghost" href="{{ url_for('list_outfits') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

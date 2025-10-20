@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Add Clothing • Virtual Wardrobe{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top:0">Add Clothing Item</h2>
+    <form method="post" enctype="multipart/form-data" class="form">
+      <label>Name</label>
+      <input name="name" required>
+      <label>Category</label>
+      <select name="category" required>
+        <option>Top</option><option>Bottom</option><option>Footwear</option>
+        <option>Outerwear</option><option>Accessory</option>
+      </select>
+      <label>Color</label>
+      <input name="color" placeholder="Blue / Black / etc">
+      <label>Tags (comma separated)</label>
+      <input name="tags" placeholder="casual, office, party">
+      <label>Image</label>
+      <input type="file" name="image" accept="image/*">
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" type="submit">Save Item</button>
+        <a class="btn btn-ghost" href="{{ url_for('view_wardrobe') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
